@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{text.pageTitle}}</title>
+<meta name="description" content="{{text.pageDescription}}">
+<meta name="theme-color" content="#04131a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{text.pageTitle}}">
+<meta property="og:description" content="{{text.pageDescription}}">
+<meta property="og:image" content="{{config.siteUrl}}share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// Turn the scroll story on before first paint. If the main script never arrives, fall back to the plain page.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('motion')
+  setTimeout(function () { if (!window.__ready) document.documentElement.classList.remove('motion') }, 8000)
+}
+</script>
+<link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+<a class="skip" href="#book">{{text.skip}}</a>
+
+<div class="sky" aria-hidden="true">
+  <div class="sky-stars"></div>
+  <div class="sky-video">{{media:midnight-video}}</div>
+  <div class="sky-smoke"></div>
+</div>
+<canvas class="fx" aria-hidden="true"></canvas>
+<div class="flash" aria-hidden="true"></div>
+<div class="led" aria-hidden="true"><i></i><canvas></canvas></div>
+
+<button type="button" class="sound" aria-pressed="false" aria-label="{{text.sound}}" title="{{text.sound}}" hidden><svg viewBox="0 0 28 28" aria-hidden="true"><path class="cone" d="M4 10.500v7h4.500L14 22.500v-17L8.500 10.500Z"/><path class="yes" d="M18 10.500a5 5 0 0 1 0 7M21 7.500a9.200 9.200 0 0 1 0 13"/><path class="no" d="m18.500 11 6 6m0-6-6 6"/></svg></button>
+<header class="top">
+  <a class="btn btn-paper" href="#book" data-book>{{text.book}}</a>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="hero-scene">
+    <div class="hero-photo">{{media:hero|eager|sizes=(min-width: 900px) max(100vw, 120vh), 101vw}}</div>
+    <div class="hero-unlit"></div>
+    <svg class="hero-led" viewBox="0 0 2048 1536" aria-hidden="true">
+      <defs><g id="roofline" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path pathLength="1" d="M900 889 655 752 432 800 425 964"/>
+        <path pathLength="1" d="M428 966 1183 814"/>
+        <path pathLength="1" d="M470 972 1183 830"/>
+        <path pathLength="1" d="M1240 818 1545 976"/>
+        <path pathLength="1" d="M1246 834 1545 990"/>
+        <path pathLength="1" d="M1265 854 1530 800 1545 984"/>
+      </g></defs>
+      <use href="#roofline" class="glow"/><use href="#roofline" class="core"/>
+    </svg>
+  </div>
+  <div class="hero-copy">
+    <h1>Skylight <span>Gala Night</span></h1>
+    <p class="hero-when"><strong>{{text.hero.date}}</strong><br>{{text.hero.time}}</p>
+    <a class="hero-place" href="{{config.googleMaps}}" target="_blank" rel="noopener" aria-label="{{text.hero.place}}. {{text.find.google}}"><svg viewBox="0 0 20 24" aria-hidden="true"><path fill-rule="evenodd" d="M10 0a10 10 0 0 0-10 10c0 6.800 7.200 11.700 10 14 2.800-2.300 10-7.200 10-14A10 10 0 0 0 10 0Zm0 6a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg>{{text.hero.place}}</a>
+    <p class="hero-bn" lang="bn">{{text.hero.bangla}}</p>
+  </div>
+  <div class="hero-foot">
+    <ul class="facts">
+      <li>{{config.slotsLeft}} {{text.hero.slots}}</li><li>{{text.hero.food}}</li><li>{{text.hero.price}}</li>
+    </ul>
+    <a class="btn btn-main" href="#book" data-book>{{text.book}}</a>
+    <p class="countdown" data-countdown></p>
+    <a class="cue" href="#night">{{text.hero.scroll}}<svg viewBox="0 0 20 28" aria-hidden="true"><path d="M10 2v21M2.500 16 10 24l7.500-8"/></svg></a>
+  </div>
+</section>
+
+<section class="roof scene" id="night" data-scene>
+  <div class="stage">
+    <div class="rays" aria-hidden="true"></div>
+    <div class="roof-copy">
+      <h2>{{text.roof.title}}</h2>
+      <p>{{text.roof.body}}</p>
+    </div>
+    <ul class="shots">
+      <li class="s1">{{media:rooftop-1|sizes=(min-width: 900px) 36vw, 92vw}}</li>
+      <li class="s3">{{media:rooftop-3|sizes=(min-width: 900px) 20vw, 46vw}}</li>
+      <li class="s4">{{media:rooftop-4|sizes=(min-width: 900px) 24vw, 46vw}}</li>
+      <li class="s2">{{media:rooftop-2|sizes=(min-width: 900px) 36vw, 92vw}}</li>
+    </ul>
+  </div>
+</section>
+
+<section class="plan" data-scene>
+  <div class="plan-photo">{{media:plan|sizes=100vw}}</div>
+  <div class="plan-body">
+    <h2>{{text.plan.title}}</h2>
+    <ol>
+      <li><strong>{{text.plan.music}}</strong><span>{{text.plan.musicNote}}</span></li>
+      <li><strong>{{text.plan.bbq}}</strong><span>{{text.plan.bbqNote}}</span></li>
+      <li><strong>{{text.plan.countdown}}</strong><span>{{text.plan.countdownNote}}</span></li>
+      <li><strong>{{text.plan.fireworks}}</strong><span>{{text.plan.fireworksNote}}</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="music" data-scene>
+  <div class="music-video">{{media:music-video}}</div>
+  <div class="music-copy">
+    <h2 class="wave">{{text.music.title}}</h2>
+    <p>{{text.music.body}}</p>
+    <p class="bn" lang="bn">{{text.music.bangla}}</p>
+  </div>
+</section>
+
+<section class="bbq scene" data-scene>
+  <div class="stage">
+    <div class="bbq-window">{{media:bbq-video}}</div>
+    <div class="embers" aria-hidden="true"></div>
+    <div class="bbq-copy">
+      <h2>{{text.bbq.title}}</h2>
+      <p>{{text.bbq.body}}</p>
+    </div>
+  </div>
+</section>
+
+<section class="plate scene" data-scene>
+  <div class="stage">
+    <div class="rays" aria-hidden="true"></div>
+    <div class="plate-copy">
+      <h2>{{text.plate.title}}</h2>
+      <p>{{text.plate.body}}</p>
+    </div>
+    <div class="plate-pan" aria-hidden="true">{{media:plate-pan|sizes=26vw}}</div>
+    <ul class="dishes">
+      <li class="dish d-chicken"><div class="disc">{{media:plate-chicken|sizes=(min-width: 900px) 34vw, 70vw}}</div><p><b>1</b> <strong>{{text.plate.chicken}}</strong><span>{{text.plate.chickenNote}}</span></p></li>
+      <li class="dish d-tikka"><div class="disc">{{media:plate-tikka|sizes=(min-width: 900px) 24vw, 70vw}}</div><p><b>2</b> <strong>{{text.plate.tikka}}</strong><span>{{text.plate.tikkaNote}}</span></p></li>
+      <li class="dish d-paratha"><div class="disc">{{media:plate-paratha|sizes=(min-width: 900px) 26vw, 70vw}}</div><p><b>2</b> <strong>{{text.plate.paratha}}</strong><span>{{text.plate.parathaNote}}</span></p></li>
+      <li class="dish d-dips"><div class="disc trio"><div>{{media:dip-mayo|sizes=(min-width: 900px) 13vw, 40vw}}</div><div>{{media:dip-chili|sizes=(min-width: 900px) 13vw, 40vw}}</div><div>{{media:dip-burhani|sizes=(min-width: 900px) 13vw, 40vw}}</div></div><p><b>3</b> <strong>{{text.plate.dips}}</strong><span>{{text.plate.dipsNote}}</span></p></li>
+      <li class="dish d-drink"><div class="disc">{{media:plate-drink|sizes=(min-width: 900px) 20vw, 70vw}}</div><p><b>1</b> <strong>{{text.plate.drink}}</strong><span>{{text.plate.drinkNote}}</span></p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="midnight scene" data-scene>
+  <div class="stage">
+    <p class="count" aria-hidden="true"></p>
+    <div class="hny">
+      <h2>Happy <span>New Year</span></h2>
+      <p class="bn" lang="bn">{{text.midnight.bangla}}</p>
+      <p class="hint">{{text.midnight.hint}}</p>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book" data-scene>
+  <div class="book-head">
+    <h2>{{text.ticket.title}}</h2>
+    <p>{{text.ticket.body}}</p>
+  </div>
+  <form class="ticket" novalidate>
+    <div class="ticket-main">
+      <fieldset class="field" data-field="who">
+        <legend>{{text.ticket.who}}</legend>
+        <p class="help">{{text.ticket.whoHint}}</p>
+        <div class="who">
+          <label><input type="radio" name="who" value="boys"><span>{{text.ticket.boys}}</span></label>
+          <label><input type="radio" name="who" value="girls"><span>{{text.ticket.girls}}</span></label>
+        </div>
+        <p class="error" id="who-error" role="alert"></p>
+      </fieldset>
+      <div class="field" data-field="name">
+        <label for="name">{{text.ticket.name}}</label>
+        <input id="name" name="name" type="text" autocomplete="name" maxlength="60" enterkeyhint="done" aria-describedby="name-error">
+        <p class="error" id="name-error" role="alert"></p>
+      </div>
+      <div class="steppers">
+        <div class="field" data-stepper="guests" data-min="1" data-max="{{config.slotsLeft}}">
+          <label for="guests">{{text.ticket.guests}}</label>
+          <div class="stepper"><button type="button" data-step="-1" aria-label="One guest fewer">−</button><input id="guests" name="guests" inputmode="numeric" value="1" autocomplete="off" aria-describedby="guests-help"><button type="button" data-step="1" aria-label="One guest more">+</button></div>
+          <p class="help" id="guests-help">{{text.ticket.guestsHint}}</p>
+        </div>
+        <div class="field" data-stepper="fireworks" data-min="0" data-max="999">
+          <label for="fireworks">{{text.ticket.fireworks}}</label>
+          <div class="stepper"><button type="button" data-step="-1" aria-label="One firework fewer">−</button><input id="fireworks" name="fireworks" inputmode="numeric" value="0" autocomplete="off" aria-describedby="fireworks-help"><button type="button" data-step="1" aria-label="One firework more">+</button></div>
+          <p class="help" id="fireworks-help">{{text.ticket.fireworksHint}}</p>
+        </div>
+      </div>
+    </div>
+    <div class="ticket-stub">
+      <p class="stub-name">Skylight Gala Night<span>31 December 2026, 8:00 PM</span></p>
+      <div class="sum" aria-live="polite" aria-atomic="true">
+        <p class="sum-label">{{text.ticket.total}}</p>
+        <p class="sum-total"><b data-total>550</b> taka</p>
+        <p class="sum-parts" data-parts>1 guest 550</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-main" data-whatsapp href="#book" target="_blank" rel="noopener">{{text.ticket.whatsapp}}</a>
+        <a class="btn btn-line" data-call href="#book">{{text.ticket.call}}</a>
+      </div>
+      <p class="sent" role="status"></p>
+    </div>
+  </form>
+  <ol class="after">
+    <li>{{text.ticket.step1}}</li>
+    <li>{{text.ticket.step2}}</li>
+    <li>{{text.ticket.step3}} <b class="num">{{config.bkash}}</b><button type="button" class="btn btn-small" data-copy>{{text.ticket.copy}}</button></li>
+  </ol>
+</section>
+
+<section class="find" id="find" data-scene>
+  <div class="find-photo">{{media:find-us|sizes=100vw}}</div>
+  <div class="find-body">
+    <div class="find-place">
+      <h2>{{text.find.title}}</h2>
+      <p class="bn" lang="bn">{{text.find.bangla}}</p>
+      <address>{{text.find.address}}</address>
+      <div class="row">
+        <a class="btn btn-paper" href="{{config.appleMaps}}" target="_blank" rel="noopener">{{text.find.apple}}</a>
+        <a class="btn btn-line" href="{{config.googleMaps}}" target="_blank" rel="noopener">{{text.find.google}}</a>
+      </div>
+    </div>
+    <div class="find-talk">
+      <h3><span class="talk-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M16 3a13 13 0 0 0-11.200 19.600L3 29l6.600-1.700A13 13 0 1 0 16 3Zm-4.300 6.200c.5 0 .9.300 1.100.8l.9 2.300c.2.500.1 1-.3 1.300l-1 1a9.500 9.500 0 0 0 5 5l1-1c.4-.4.9-.5 1.300-.3l2.300.9c.5.200.8.600.8 1.100v1.500c0 1-.8 1.700-1.800 1.600A13 13 0 0 1 9 11.400c0-1.200.7-2.200 1.700-2.200Z"/></svg></span>{{text.find.contact}}</h3>
+      <dl>
+        <div><dt>{{text.ticket.boys}}<span class="num">{{config.contacts.boys.shown}}</span></dt><dd><a class="btn btn-small" href="https://wa.me/{{config.contacts.boys.intl}}" target="_blank" rel="noopener" aria-label="WhatsApp, boys">WhatsApp</a><a class="btn btn-small" href="tel:+{{config.contacts.boys.intl}}" aria-label="Call, boys">Call</a></dd></div>
+        <div><dt>{{text.ticket.girls}}<span class="num">{{config.contacts.girls.shown}}</span></dt><dd><a class="btn btn-small" href="https://wa.me/{{config.contacts.girls.intl}}" target="_blank" rel="noopener" aria-label="WhatsApp, girls">WhatsApp</a><a class="btn btn-small" href="tel:+{{config.contacts.girls.intl}}" aria-label="Call, girls">Call</a></dd></div>
+      </dl>
+      <p>{{text.find.direct}}</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="reach">
+  <div class="reach-panel" id="reach-panel" hidden><ul><li><p>{{text.ticket.boys}}<span class="num">{{config.contacts.boys.shown}}</span></p><a class="btn btn-small" href="https://wa.me/{{config.contacts.boys.intl}}" target="_blank" rel="noopener" aria-label="WhatsApp, boys">WhatsApp</a><a class="btn btn-small" href="tel:+{{config.contacts.boys.intl}}" aria-label="Call, boys">Call</a></li><li><p>{{text.ticket.girls}}<span class="num">{{config.contacts.girls.shown}}</span></p><a class="btn btn-small" href="https://wa.me/{{config.contacts.girls.intl}}" target="_blank" rel="noopener" aria-label="WhatsApp, girls">WhatsApp</a><a class="btn btn-small" href="tel:+{{config.contacts.girls.intl}}" aria-label="Call, girls">Call</a></li></ul></div>
+  <button type="button" class="reach-btn" aria-expanded="false" aria-controls="reach-panel" aria-label="{{text.find.reach}}"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M16 3a13 13 0 0 0-11.200 19.600L3 29l6.600-1.700A13 13 0 1 0 16 3Zm-4.300 6.200c.5 0 .9.300 1.100.8l.9 2.300c.2.500.1 1-.3 1.300l-1 1a9.500 9.500 0 0 0 5 5l1-1c.4-.4.9-.5 1.300-.3l2.300.9c.5.200.8.600.8 1.100v1.500c0 1-.8 1.700-1.800 1.600A13 13 0 0 1 9 11.400c0-1.200.7-2.200 1.700-2.200Z"/></svg><span>{{text.find.contact}}</span></button>
+</div>
+<div class="bar" aria-label="Booking"><p><b>550 taka</b><span>Food included</span></p><a class="btn btn-main" href="#book" data-book>{{text.book}}</a></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

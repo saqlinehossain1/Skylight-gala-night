@@ -1,0 +1,92 @@
+/** Every fact and line of text on the page. Edit here. */
+export const config = {
+  /** Turn on when all seats are gone: booking closes, call buttons stay. */
+  soldOut: false,
+  /** The published address, ending in a slash. WhatsApp needs it to show the picture with the link. */
+  siteUrl: 'https://skylight-gala.vercel.app/',
+  /** Change this by hand as bookings come in. It shows on the first screen and limits the guest count. */
+  slotsLeft: 30,
+  ticketPrice: 550,
+  fireworkPrice: 100,
+  startsAt: '2026-12-31T20:00:00+06:00',
+  endsAt: '2027-01-01T01:00:00+06:00',
+  bkash: '01998959048',
+  contacts: {
+    boys: { shown: '01794240776', intl: '8801794240776' },
+    girls: { shown: '01998959048', intl: '8801998959048' },
+  },
+  appleMaps: 'https://maps.apple/p/b5jh-zRddmxkt7',
+  googleMaps: 'https://www.google.com/maps/search/?api=1&query=24.433846,90.782219',
+}
+
+export const text = {
+  pageTitle: 'Skylight Gala Night: 31 December 2026, Kishorganj',
+  pageDescription:
+    'A rooftop New Year party at Urban Brew & Bistro, Kishorganj. Live music, barbecue and fireworks. 550 taka, food included.',
+  sound: 'Sound effects',
+  skip: 'Skip to booking',
+  book: 'Book your seat',
+  hero: {
+    title: 'Skylight Gala Night',
+    date: 'Thursday, 31 December 2026',
+    time: '8:00 PM to 1:00 AM',
+    place: 'Urban Brew & Bistro, Eshakha Road, Kishorganj',
+    bangla: 'বছরের শেষ রাত, খোলা ছাদে',
+    slots: 'slots remaining',
+    scroll: 'Scroll down',
+    food: 'Food included',
+    price: '550 taka',
+  },
+  roof: {
+    title: 'Spend the last night of the year on the roof',
+    body: 'One long evening under the open sky at Urban Brew & Bistro. There is no dress code, so come as you are.',
+  },
+  plan: {
+    title: 'How the night goes',
+    music: 'Live music', musicNote: 'The night opens with songs.',
+    bbq: 'Barbecue', bbqNote: 'Then the grill, and dinner with it.',
+    countdown: 'Countdown', countdownNote: 'The last ten seconds of 2026, together.',
+    fireworks: 'Fireworks', fireworksNote: 'Midnight, and the sky lights up.',
+  },
+  bbq: { title: 'Live barbecue', body: 'Chicken over hot coals, grilled right there on the roof.' },
+  plate: {
+    title: 'Your plate is in the ticket',
+    body: 'One price, 550 taka per person, and all of this is yours.',
+    chicken: 'leg piece', chickenNote: 'Chicken barbecue',
+    tikka: 'stick tikka kababs', tikkaNote: 'Hot off the grill',
+    paratha: 'shahi parathas', parathaNote: 'To go with the chicken',
+    dips: 'mayo dips', dipsNote: 'Regular, chili and burhani-style salad dip',
+    drink: 'mint lemonade', drinkNote: 'With your meal',
+  },
+  music: { title: 'Live music', body: 'Songs under the open sky, with all of us close enough to sing along.', bangla: 'গান হবে, আড্ডা হবে' },
+  midnight: { title: 'Happy New Year', bangla: 'হ্যাপি নিউ ইয়ার', hint: 'Tap the sky for more fireworks' },
+  ticket: {
+    title: 'Book your seat',
+    body: 'There are 30 slots in total. WhatsApp opens with your message ready to send.',
+    who: 'Who is booking?',
+    whoHint: 'This connects you to the right person.',
+    boys: 'Boys', girls: 'Girls',
+    name: 'Your name',
+    guests: 'Guests', guestsHint: '550 taka each, food included',
+    fireworks: 'Extra fireworks', fireworksHint: '1 more for every 100 taka',
+    total: 'Total',
+    whatsapp: 'Book on WhatsApp',
+    call: 'Call to book',
+    step1: 'Send the WhatsApp message.',
+    step2: 'We reply to confirm your seat.',
+    step3: 'Pay by bKash to',
+    copy: 'Copy bKash number',
+    soldOut: 'All 30 slots are booked',
+    soldOutBody: 'You can still call to ask if a seat has opened up.',
+  },
+  find: {
+    title: 'See you on the roof',
+    bangla: 'দেখা হবে ছাদে',
+    address: 'Urban Brew & Bistro (rooftop), Eshakha Road, Kishorganj',
+    apple: 'Open in Apple Maps',
+    google: 'Open in Google Maps',
+    contact: 'Talk to us',
+    reach: 'Talk to us: WhatsApp or call',
+    direct: 'You can also book in person at Urban Brew & Bistro.',
+  },
+}
